@@ -77,9 +77,12 @@ luping-recorder/
 ├── launcher.js           找浏览器、起服务、开应用窗口、窗口关闭后回收
 ├── server.js             本地 HTTP 服务（零依赖）：录制写入、列表、目录、窗口控制
 ├── winmin.ps1            常驻窗口助手：按标题精确定位并最小化/还原窗口
+├── 使用说明.txt          随包分发的使用说明（绿色版包内的唯一来源）
 ├── tools/get-ffmpeg.ps1  下载 ffmpeg 到 bin/
+├── tools/build-release.js 构建免安装绿色版（复制运行时 → 打包 zip）
 ├── public/               前端：index.html · app.js · style.css
 ├── docs/                 截图
+├── dist/                 打包产物（不入库）
 ├── bin/                  ffmpeg.exe（不入库，自行下载）
 ├── logs/                 运行日志（不入库）
 └── .cache/               缩略图与元数据（不入库）

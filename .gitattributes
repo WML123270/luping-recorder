@@ -5,6 +5,9 @@
 *.ps1 -text
 *.bat text eol=crlf
 
+# 随包分发的说明文件：必须字节级保留 UTF-8 BOM + CRLF（记事本打开才不乱码）
+使用说明.txt -text
+
 # 二进制
 *.ico binary
 *.png binary
