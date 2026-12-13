@@ -39,7 +39,7 @@
 - Node.js 22 运行时（`runtime/node.exe`）
 - ffmpeg 6.0（`bin/ffmpeg.exe`）
 
-约 160 MB，不需要安装 Node.js，也不需要单独配 ffmpeg。
+约 60 MB，不需要安装 Node.js，也不需要单独配 ffmpeg。
 
 > 第一次点录制时，系统弹窗里要**先点一下屏幕缩略图**，确认按钮才会亮——这是浏览器的安全限制。
 
