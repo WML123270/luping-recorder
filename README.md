@@ -30,14 +30,29 @@
 | **录制中心** | 缩略图、时长、体积、分辨率；定位 / 改名 / 删除（删除进 `.回收站`，可找回） |
 | **零依赖** | 服务端只用 Node 内置模块，不装任何 npm 包 |
 
+## 下载（免安装绿色版）
+
+不想装环境就直接用这个：[**Releases 下载 luping-recorder-1.0.0-win64.zip**](https://github.com/WML123270/luping-recorder/releases/latest)
+
+解压后双击 `launch.bat` 即可运行。包内已内置：
+
+- Node.js 22 运行时（`runtime/node.exe`）
+- ffmpeg 6.0（`bin/ffmpeg.exe`）
+
+约 160 MB，不需要安装 Node.js，也不需要单独配 ffmpeg。
+
+> 第一次点录制时，系统弹窗里要**先点一下屏幕缩略图**，确认按钮才会亮——这是浏览器的安全限制。
+
 ## 环境要求
+
+源码运行需要：
 
 - **Windows 10 / 11**（窗口最小化能力依赖 Win32 API）
 - **Chrome 或 Edge**（需要浏览器支持 `video/mp4;codecs=avc1` 录制；不支持时会退回 WebM）
 - **Node.js 18+**（用到了 `fs.statfsSync`，建议 20 LTS 以上）
 - **ffmpeg 可选**：用于 WebM → MP4 转码与缩略图兜底。没有它也能正常录制与使用
 
-## 快速开始
+## 从源码运行
 
 ```text
 1. 装 Node.js 18+            https://nodejs.org
