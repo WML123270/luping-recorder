@@ -1,0 +1,12 @@
+# 统一换行，避免 Windows/macOS 混提交产生整文件 diff
+* text=auto eol=lf
+
+# Windows 脚本保持原样（.ps1 带 BOM + CRLF，改动会影响 PowerShell 解析）
+*.ps1 -text
+*.bat text eol=crlf
+
+# 二进制
+*.ico binary
+*.png binary
+*.jpg binary
+*.mp4 binary

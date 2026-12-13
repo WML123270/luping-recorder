@@ -1,0 +1,24 @@
+# 依赖与运行时产物
+node_modules/
+package-lock.json
+
+# 二进制（自行下载，见 README）
+bin/*.exe
+bin/*.dll
+
+# 运行时数据
+logs/
+.cache/
+config.json
+
+# 系统/编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 临时文件
+*.log
+*.tmp
+*.part

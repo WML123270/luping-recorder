@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-build" content="<!--BUILD-->">
+<title>录屏工坊 · 本地高清录屏</title>
+<link rel="stylesheet" href="style.css?v=<!--BUILD-->">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1417'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%2328b894'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="ambient"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+<div class="grid-lines"></div>
+
+<div class="app" id="app">
+
+  <!-- ================= 顶部 ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="2.2" y="5.4" width="27.6" height="21.2" rx="6.4" stroke="url(#lg)" stroke-width="1.7"/>
+          <circle cx="16" cy="16" r="5.1" stroke="url(#lg)" stroke-width="1.7"/>
+          <circle cx="16" cy="16" r="1.9" fill="#28b894"/>
+          <defs><linearGradient id="lg" x1="2" y1="5" x2="30" y2="27">
+            <stop stop-color="#4bf3bd"/><stop offset="1" stop-color="#28b894"/>
+          </linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <h1>录屏工坊</h1>
+        <p>本地高清录屏 · 全程离线</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="pill" id="enginePill"><i class="dot"></i><span id="engineTxt">引擎检测中</span></div>
+      <button class="ghost" id="btnFolder" title="打开录制保存目录">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M2.5 6.2A2 2 0 014.5 4.2h2.6l1.4 1.7h5A2 2 0 0115.5 7.9v5.9a2 2 0 01-2 2H4.5a2 2 0 01-2-2V6.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        保存目录
+      </button>
+      <button class="ghost" id="btnKeys" title="快捷键">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="2.2" y="5" width="15.6" height="10" rx="2.4" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 8.4h.01M8.6 8.4h.01M11.6 8.4h.01M14.4 8.4h.01M5.6 11.6h.01M8.6 11.6h.01M11.6 11.6h.01M14.4 11.6h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        快捷键
+      </button>
+      <button class="ghost" id="btnDiag" title="出问题时抓一份诊断报告">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3.4a6.6 6.6 0 016.6 6.6c0 3.6-2.9 6.6-6.6 6.6S3.4 13.6 3.4 10A6.6 6.6 0 0110 3.4z" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.9V10l2.3 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        诊断
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 主体 ================= -->
+  <main class="layout" id="layout">
+
+    <!-- ---------- 左：控制台 ---------- -->
+    <section class="panel console">
+      <div class="console-scroll">
+
+        <div class="group">
+          <div class="group-head"><span class="g-title"><svg viewBox="0 0 20 20" fill="none"><rect x="2.6" y="4.2" width="14.8" height="9.6" rx="1.8" stroke="currentColor"/><path d="M7.4 16.4h5.2M10 13.8v2.6" stroke="currentColor" stroke-linecap="round"/></svg>采集范围</span><span class="g-tag" id="srcTag">整屏</span></div>
+          <div class="seg" id="segSource">
+            <button data-v="monitor" class="on">整个屏幕</button>
+            <button data-v="window">应用窗口</button>
+            <button data-v="browser">标签页</button>
+          </div>
+          <p class="hint" id="sourceHint">点圆钮后会弹出系统窗口：<b class="hl">先点一下屏幕缩略图</b>，右下角灰色按钮才会亮起，再点它开始录制。</p>
+        </div>
+
+        <div class="group">
+          <div class="group-head"><span class="g-title"><svg viewBox="0 0 20 20" fill="none"><path d="M3.4 8.1h2.9l3.6-2.9v9.6L6.3 11.9H3.4z" stroke="currentColor" stroke-linejoin="round"/><path d="M13.2 7.2a3.8 3.8 0 010 5.6" stroke="currentColor" stroke-linecap="round"/></svg>声音</span></div>
+          <div class="audio-row">
+            <label class="switch-card" id="cardMic">
+              <input type="checkbox" id="swMic" checked>
+              <span class="sw"></span>
+              <span class="sc-txt"><b>麦克风</b><i>讲解配音</i></span>
+            </label>
+            <select class="mini-select" id="selMic" title="选择麦克风设备"></select>
+          </div>
+          <div class="levelbar"><div class="level-fill" id="levelFill"></div><div class="level-peak" id="levelPeak"></div></div>
+          <div class="mic-tune">
+            <span>增益</span>
+            <input type="range" id="rgGain" min="0" max="200" value="100" step="5">
+            <span id="gainTxt">100%</span>
+            <button class="link" id="btnMicTest">试音</button>
+          </div>
+          <div class="audio-row" style="margin-top:10px">
+            <label class="switch-card" id="cardSys">
+              <input type="checkbox" id="swSys" checked>
+              <span class="sw"></span>
+              <span class="sc-txt"><b>系统声音</b><i>需在共享窗口勾选「分享音频」</i></span>
+            </label>
+          </div>
+          <p class="hint" id="sysHint" hidden>录整屏时勾选共享窗口里的「同时分享系统音频」。</p>
+        </div>
+
+        <div class="group">
+          <div class="group-head"><span class="g-title"><svg viewBox="0 0 20 20" fill="none"><path d="M4 6.4h12M4 13.6h12" stroke="currentColor" stroke-linecap="round"/><circle cx="7.8" cy="6.4" r="1.9" stroke="currentColor"/><circle cx="13" cy="13.6" r="1.9" stroke="currentColor"/></svg>画质</span><span class="g-tag" id="qualTag">原始</span></div>
+          <div class="field">
+            <label class="f-label">分辨率</label>
+            <div class="seg small" id="segRes">
+              <button data-v="0" class="on">原始</button>
+              <button data-v="1080">1080p</button>
+              <button data-v="1440">2K</button>
+              <button data-v="2160">4K</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="f-label">帧率</label>
+            <div class="seg small" id="segFps">
+              <button data-v="30" class="on">30 fps</button>
+              <button data-v="60">60 fps</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="f-label">清晰度</label>
+            <div class="seg small" id="segBitrate">
+              <button data-v="normal">标准</button>
+              <button data-v="high" class="on">高清</button>
+              <button data-v="ultra">极清</button>
+            </div>
+          </div>
+          <div class="estimate" id="estimate">码率约 — Mbps · 约 — / 小时</div>
+        </div>
+
+        <div class="group">
+          <div class="group-head"><span class="g-title"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.4" width="14" height="11.2" rx="2.2" stroke="currentColor"/><path d="M6.4 8.3l1.4 1.4 2.5-2.7M6.4 12.5h7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>录制选项</span></div>
+          <div class="opt-row">
+            <label class="opt"><input type="checkbox" id="swCountdown" checked>开始前 3 秒倒计时</label>
+            <label class="opt" title="倒计时数完自动最小化窗口，录制画面里不会出现本程序；点任务栏图标即可还原"><input type="checkbox" id="swCompact">倒计时后最小化窗口</label>
+            <label class="opt"><input type="checkbox" id="swReveal">结束后打开文件夹</label>
+            <label class="opt"><input type="checkbox" id="swSound">提示音</label>
+          </div>
+        </div>
+
+        <div class="privacy">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.6l6 2.2v5c0 4-2.6 6.4-6 7.6-3.4-1.2-6-3.6-6-7.6v-5l6-2.2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.6 10l1.8 1.8 3.2-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          录制内容只写入本机磁盘，不上传、不联网、不留后台上传进程。
+        </div>
+      </div>
+
+      <!-- 保存位置常驻栏 -->
+      <div class="savebar" id="saveBar">
+        <svg class="sr-icon" viewBox="0 0 20 20" fill="none"><path d="M2.5 6.2A2 2 0 014.5 4.2h2.6l1.4 1.7h5A2 2 0 0115.5 7.9v5.9a2 2 0 01-2 2H4.5a2 2 0 01-2-2V6.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="save-path" id="savePath">—</span>
+        <span class="disk" id="diskHint"></span>
+        <button class="link" id="btnChangeDir">更改</button>
+      </div>
+
+      <!-- 收起模式：只留录制信息 -->
+      <div class="compact-stage" id="compactStage">
+        <div class="cs-badge"><i></i>正在录制</div>
+        <div class="cs-time" id="csTime">00:00:00</div>
+        <div class="cs-meta" id="csMeta"></div>
+      </div>
+
+      <!-- ---------- 底部录制 dock ---------- -->
+      <div class="dock" id="dock">
+        <div class="live-stats" id="liveStats">
+          <div class="stat"><b id="stTime">00:00:00</b><i>时长</i></div>
+          <div class="stat"><b id="stSize">0 MB</b><i>体积</i></div>
+          <div class="stat"><b id="stRate">—</b><i>码率</i></div>
+          <div class="stat"><b id="stRes">—</b><i>分辨率</i></div>
+        </div>
+        <div class="dock-main">
+          <button class="rec-btn" id="btnRecord" title="开始录制 (Alt+R)">
+            <span class="rec-ring"></span>
+            <span class="rec-core"><i class="rec-dot"></i></span>
+          </button>
+          <div class="dock-text" id="dockText">
+            <b class="rec-label" id="recLabel">开始录制</b>
+            <span class="dock-hint" id="dockHint">准备就绪 · 按 <kbd>Alt</kbd>+<kbd>R</kbd> 开始</span>
+          </div>
+          <div class="dock-side">
+            <button class="btn-soft" id="btnPause" disabled>暂停</button>
+            <button class="btn-soft" id="btnCancel" disabled>放弃</button>
+            <button class="btn-soft dock-expand" id="btnExpand">展开面板</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 右：录制中心 ---------- -->
+    <section class="panel library">
+      <div class="lib-head">
+        <div class="lib-title">
+          <h2>录制中心</h2>
+          <span class="count" id="libCount">0</span>
+        </div>
+        <div class="lib-tools">
+          <button class="icon-btn" id="btnReload" title="刷新列表">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M16.4 10a6.4 6.4 0 11-1.9-4.5M16.6 3.6v4.2h-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="icon-btn" id="btnFolder2" title="打开保存目录">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M2.5 6.2A2 2 0 014.5 4.2h2.6l1.4 1.7h5A2 2 0 0115.5 7.9v5.9a2 2 0 01-2 2H4.5a2 2 0 01-2-2V6.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lib-scroll" id="libBody"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= 倒计时遮罩 ================= -->
+<div class="countdown" id="countdown"><div class="cd-num" id="cdNum">3</div><div class="cd-tip">即将开始录制</div></div>
+
+<!-- ================= 播放器弹层 ================= -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="mh-txt"><b id="mdName">录制文件</b><i id="mdMeta">—</i></div>
+      <div class="mh-tools">
+        <button class="btn-soft" id="mdReveal">在文件夹中显示</button>
+        <button class="icon-btn" id="mdClose">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <video id="mdVideo" controls playsinline></video>
+  </div>
+</div>
+
+<!-- ================= 快捷键说明 ================= -->
+<div class="modal" id="keysModal">
+  <div class="modal-card small">
+    <div class="modal-head"><div class="mh-txt"><b>快捷键</b><i>窗口处于焦点时生效</i></div>
+      <button class="icon-btn" id="keysClose"><svg viewBox="0 0 20 20" fill="none"><path d="M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="keys-grid">
+      <div><kbd>Alt</kbd>+<kbd>R</kbd><span>开始 / 停止录制</span></div>
+      <div><kbd>Alt</kbd>+<kbd>P</kbd><span>暂停 / 继续</span></div>
+      <div><kbd>Alt</kbd>+<kbd>M</kbd><span>麦克风开关</span></div>
+      <div><kbd>Alt</kbd>+<kbd>D</kbd><span>打开保存目录</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 选择保存位置 ================= -->
+<div class="modal" id="dirModal">
+  <div class="modal-card picker">
+    <div class="modal-head">
+      <div class="mh-txt"><b>选择保存位置</b><i>录制文件会直接写入这个文件夹</i></div>
+      <button class="icon-btn" id="dirClose">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="picker-body">
+      <div class="drives" id="dirDrives"></div>
+      <div class="crumbs">
+        <button class="icon-btn" id="dirUp" title="上一级">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 15.5V5.2M5.6 9.4L10 5l4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="cur-path" id="dirPath">—</span>
+        <span class="free" id="dirFree"></span>
+      </div>
+      <div class="dir-list" id="dirList"></div>
+      <div class="newdir">
+        <input id="dirNewName" placeholder="也可以新建一个文件夹，输入名称" maxlength="60">
+        <button class="btn-soft" id="dirMkdir">新建</button>
+      </div>
+    </div>
+    <div class="diag-acts">
+      <span class="picked" id="dirPicked">—</span>
+      <button class="btn-soft" id="dirCancel">取消</button>
+      <button class="btn-accent" id="dirConfirm">用这个文件夹</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 诊断 ================= -->
+<div class="modal" id="diagModal">
+  <div class="modal-card small">
+    <div class="modal-head">
+      <div class="mh-txt"><b>诊断信息</b><i>出问题时把这份报告发给我，或直接打开日志目录</i></div>
+      <button class="icon-btn" id="diagClose">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <pre class="diag-pre" id="diagPre">正在收集…</pre>
+    <div class="diag-acts">
+      <button class="btn-soft" id="diagCopy">复制报告</button>
+      <button class="btn-soft" id="diagLogDir">打开日志目录</button>
+      <button class="btn-accent" id="diagReset">强制复位</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 结果提示 ================= -->
+<div class="toasts" id="toasts"></div>
+
+<script src="app.js?v=<!--BUILD-->"></script>
+</body>
+</html>
